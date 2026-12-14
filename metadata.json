@@ -1,0 +1,8 @@
+{
+  "name": "Fatema Tumpa & Mohammad Sohel — Wedding Invitation",
+  "description": "Animated luxury digital wedding invitation card for Fatema Akter Tumpa & Mohammad Sohel (7–8 January 2027, Chattogram).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif-editorial: 'Cormorant Garamond', Georgia, serif;
+    --font-script-calligraphy: 'Great Vibes', cursive;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-serif-editorial);
+  }
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-calligraphy {
+  font-family: 'Great Vibes', cursive;
+}
+
+/* Subtle luxury handmade cotton parchment texture */
+.parchment-surface {
+  background-color: #ece2d1;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 250, 240, 0.55) 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(214, 198, 170, 0.35) 0%, transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(130, 108, 72, 0.018) 0px,
+      rgba(130, 108, 72, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Deep emerald velvet surface for outer frame and gatefold */
+.emerald-velvet {
+  background-color: #132d25;
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(36, 78, 65, 0.5) 0%, transparent 68%),
+    linear-gradient(180deg, rgba(11, 28, 23, 0.35) 0%, rgba(16, 40, 33, 0.15) 50%, rgba(8, 22, 18, 0.5) 100%);
+}
+
+@keyframes goldPulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes butterflyFlutter {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.75) rotate(-6deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(14px, -28px, 0) scale(1) rotate(5deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-10px, -85px, 0) scale(0.82) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 16px), 95px, 0) rotate(220deg) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.animate-gold-pulse {
+  animation: goldPulseGlow 2.8s ease-in-out infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmerSweep 3.4s ease-in-out infinite;
+}
+
+.animate-butterfly {
+  animation: butterflyFlutter var(--dur, 4.5s) ease-out var(--delay, 0s) forwards;
+}
+
+.animate-confetti {
+  animation: confettiFall var(--dur, 1.8s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gold-pulse,
+  .animate-gentle-float,
+  .animate-shimmer,
+  .animate-butterfly,
+  .animate-confetti {
+    animation: none !important;
+  }
+}
